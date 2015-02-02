@@ -1,0 +1,9 @@
+**Game**
+- [Ideas](http://r99acm.device.mst.edu:8000/c/game-idea)
+
+**Marketing**
+- [Logos](http://r99acm.device.mst.edu:8000/c/marketing/logos)
+- [Slogans](http://r99acm.device.mst.edu:8000/c/marketing/slogans)
+
+**Developer Meetings**
+- [[2-2-2015]]
