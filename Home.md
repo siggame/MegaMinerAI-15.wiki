@@ -1,7 +1,7 @@
-# MegaMinerAI 15
+# MegaMinerAI 15 - Pharaoh
 
-## Game
-- [Ideas](http://r99acm.device.mst.edu:8000/c/game-idea)
+## Game - Pharaoh
+- [Mechanics](http://r99acm.device.mst.edu:8000/c/megaminerai-15/game-mechanics)
 
 ## Marketing
 - [Logos](http://r99acm.device.mst.edu:8000/c/marketing/logos)
