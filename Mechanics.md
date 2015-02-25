@@ -57,7 +57,7 @@ Although we will display the two pyramids side by side, game objects can not cro
   * `deactivatable`: if the trap can be deactivated so it doesn't automatically kill on the enemy's turn. defaults to false.
   * `turnsFrozenFor`: how many turns affected thieves are frozen (receive no moves) for. defaults to 0.
   * `explosive`: when destroyed via dynamite kills adjacent thieves. defaults to `false`.
-  * `unpassable`: can not be passed through. defaults to true
+  * `unpassable`: can not be passed through, nullifying moves into this trap. defaults to false (so most traps can be passed through)
 * Types [(Discussion)](http://r99acm.device.mst.edu:8000/t/what-traps-should-we-use-decided/79/1)
    * **Spike Pit**: kills the first person to walk across it (their body can then be used as a gruesome bridge)
 	   * `cost`: $25
