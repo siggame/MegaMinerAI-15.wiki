@@ -65,9 +65,9 @@ Tiles have types for determining whether they are walls, spawn points, or normal
   * `explosive`: when destroyed via dynamite kills adjacent thieves. defaults to `false`.
   * `unpassable`: can not be passed through, nullifying moves into this trap. defaults to false (so most traps can be passed through)
 * Types [(Discussion)](http://r99acm.device.mst.edu:8000/t/what-traps-should-we-use-decided/79/1)
-  * **Sarcophagus**: Stepping on it wins the game 
+  * **Sarcophagus**: Stepping on it wins the round 
 	   * `cost`: $0
-           * maxInstances = 1
+           * `maxInstances` = 1
    * **Spike Pit**: kills the first person to walk across it (their body can then be used as a gruesome bridge)
 	   * `cost`: $25
        * `killsWhenPathedThrough`, `killsWhenEndedOn` = true
