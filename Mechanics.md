@@ -13,6 +13,12 @@ Each round a 20x20 pyramid of Walls and open tiles is procedurally generated. Th
 
 Although we will display the two pyramids side by side, game objects can not cross from one pyramid to the other.
 
+## Tiles
+Tiles have types for determining whether they are walls, spawn points, or normal tiles.
+* 0 = normal tile
+* 1 = spawn tile
+* 2 = wall tile
+
 ## Thieves
 * Any number of thieves of any type can stack on the same tile.
 * Thieves can move N number of times per turn (N being determined by their type) or do an action if their class has one, but not both.
