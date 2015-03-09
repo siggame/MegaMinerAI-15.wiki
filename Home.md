@@ -5,7 +5,7 @@
 - [[Mechanics]]
 
 ## Marketing
-![Segfaults... why'd it have to be segfaults](https://drive.google.com/open?id=0B8siS5WcTrdqTEs2NmpXS3pOVG8&authuser=0)
+![Segfaults... why'd it have to be segfaults](http://i.imgur.com/4ETiphq.png)
 - [Logos](http://r99acm.device.mst.edu:8000/c/marketing/logos)
 - [Slogans](http://r99acm.device.mst.edu:8000/c/marketing/slogans)
 
