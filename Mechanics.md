@@ -33,7 +33,7 @@ Tiles have types for determining whether they are walls, spawn points, or normal
     * Cost: $200
     * 3 moves per turn
     * Can pass through a wall tile once per life. If they end their turn in a wall they die.
-  * **Ninja**: Hot from Japan! Has ninja reflexes to survive attempts on it's lifes
+  * **Ninja**: Hot from Japan! Has ninja reflexes to survive attempts on it's life (includes bombs thrown by bombers)
     * Cost: $150
     * 5 moves per turn
     * has 1 `ninjaReflexesLeft` upon spawning. When it should die that is decremented and upon 0 it will die like normal.
