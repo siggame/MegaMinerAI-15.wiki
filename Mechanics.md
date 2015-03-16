@@ -108,9 +108,9 @@ Tiles have types for determining whether they are walls, spawn points, or normal
 	 * `cost`: $300
      * `killsWhenPathedThrough`: true
      * `activationsRemaining`: 5
- * **Mummy**: A "trap" that is actually a unit. The trapper can control them in their pyramid during their turns. They are slower (move less tiles per turn) than thieves but instantly kill thieves they walk on/through. Mummies can be blown up, or outrun (but hopefully not into dead ends...).
+ * **Mummy**: A "trap" that is actually a unit. The trapper can control them in their pyramid during their turns. They are slower (move less tiles per turn) than thieves but instantly kill thieves (including ninjas) they walk on/through. Mummies can be blown up, or outrun (but hopefully not into dead ends...).
      * `cost`: $250
-     * `act(x, y)`: basically move to that tile. must be adjacent. can move (act) once per turn.
+     * `act(x, y)`: basically move to that tile. must be adjacent. can move (act) once per turn. 
  * **Fake/Rotating Wall**: This is a trap that trappers place and it blocks movement through it. Enemy thieves must try to `move()` through (thus "activating") it 5 times to destroy it, or throw dynamite on it. By tying it's health to thieves movement number, weaker units (like Slaves) are harder to rush with (because they can't move as much).
      * `cost`: $60
      * `unpassable`: true
