@@ -2,14 +2,14 @@
 
 ## Basics
 
-Round based dual AI game. Every game is first to win 3 rounds. On each player's first turn of each round each player is give 1000 (in game money is called scarabs). With that 1000 scarabs they can buy and place traps  and move their sarcophagus (for free) in their pyramid,. After their first turn their money is reset back to $1000 and they can now buy only Thieves in the enemies pyramid with the goal of pathing to the enemy's sarcophagus. Traps placed by the enemy are not sent to the player until they are discovered. When a thief ends a turn on the enemy sarcophagus without dying that player wins that round. After 100 turns, or if all players' thieves are dead, the winner of the round will be the player who had a thief that got the closest.
+Round based dual AI game. Every game is first to win 3 rounds. On each player's first turn of each round each player is give 500 (in game money is called scarabs). With that 500 scarabs they can buy and place traps  and move their sarcophagus (for free) in their pyramid,. After their first turn their money is reset back to $500 and they can now buy only Thieves in the enemies pyramid with the goal of pathing to the enemy's sarcophagus. Traps placed by the enemy are not sent to the player until they are discovered. When a thief ends a turn on the enemy sarcophagus without dying that player wins that round. After 150 turns, or if all players' thieves are dead, the winner of the round will be the player who had a thief that got the closest.
 
 ## Map
-40x20 tiles. The first player has the left half of the map (so a 20x20 square) as their "pyramid" and the second player has the right half.
+50x25 tiles. The first player has the left half of the map (so a 25x25 square) as their "pyramid" and the second player has the right half.
 
 The view is top down, like most games. Every tile is either an open tile or, a Wall. Walls prevent [most] units from pathing through them.
 
-Each round a 20x20 pyramid of Walls and open tiles is procedurally generated. There should be no obvious long hallways or "best" tile that is the hardest to get to. 4 spawn points will be on the perimeter of the map that are where new theives are spawned, and traps cannot be placed on that tile. This pyramid scheme is used for each player's layout, and each of their sarcophagus are placed on the same location.
+Each round a 25x25 pyramid of Walls and open tiles is procedurally generated. There should be no obvious long hallways or "best" tile that is the hardest to get to. 4 spawn points will be on the perimeter of the map that are where new theives are spawned, and traps cannot be placed on that tile. This pyramid scheme is used for each player's layout, and each of their sarcophagus are placed on the same location.
 
 Although we will display the two pyramids side by side, game objects can not cross from one pyramid to the other.
 
@@ -21,22 +21,24 @@ Tiles have types for determining whether they are walls, spawn points, or normal
 
 ## Thieves
 * Any number of thieves of any type can stack on the same tile.
-* Thieves can move N number of times per turn (N being determined by their type) or do an action if their class has one, but not both.
+* Thieves can move N number of times per turn (N being determined by their type) or do an action if their class has one, but not both. (This is accomplished by making actions require maxMovements movementsLeft)
 * Thieves do not die till the end of the players turn, when the server determines if they triggered any traps
 * Every thief type can be purchased at most 10 times per round.
 * Types [(Discussion)](http://r99acm.device.mst.edu:8000/t/different-thief-types-decided/62/2)
   * **Bomber**: Crazed man, comes with a stick of dynamite.
     * Cost: $250
     * 4 moves per turn
+    * 1 `specialsLeft`
     * Action: chooses an adjacent tile and destroys anything on that tile. Walls can be destroyed, traps can be destroyed, and allied thieves can be destroyed this way.
   * **Digger**: Dirty curmudgeon, comes with a shovel
     * Cost: $200
     * 3 moves per turn
+    * 1 `specialsLeft`
     * Can pass through a wall tile once per life. If they end their turn in a wall they die.
   * **Ninja**: Hot from Japan! Has ninja reflexes to survive attempts on it's life (includes bombs thrown by bombers)
     * Cost: $150
     * 5 moves per turn
-    * has 1 `ninjaReflexesLeft` upon spawning. When it should die that is decremented and upon 0 it will die like normal.
+    * has 1 `specialsLeft` upon spawning. When it should die that is decremented and upon 0 it will die like normal.
   * **Guide**: A bribed laborer from the other pharaoh. Comes with a torch that reveals traps
     * Cost: $100
     * 3 moves per turn
@@ -53,15 +55,18 @@ Tiles have types for determining whether they are walls, spawn points, or normal
 * Some traps activate automatically, others the trapper must activate on their turn.
 * Traps have the following flags/variables (could have better names)
   * `cost`: how much the trap costs to place
-  * `killsWhenPathedThrough`: kills units automatically that land on this tile then walk off it during the same turn. default to `false` (0 in the server)
-  * `killsWhenEndedOn`: kills units that end X turn on the same tile as the trap, with X being this value. Default to `0` meaning it does not kill. `1` means it kills at then end of 1 turn (most common).
+  * `startsVisible`: Whether this trap is immediately visible to its opponent (like the sarcophagus).
+  * `activatesOnWalkedThrough`: kills/freezes units automatically that land on this tile then walk off it during the same turn. default to `false` (0 in the server)
+  * `turnsToActivateOnTile`: kills/freezes units that end X turn on the same tile as the trap, with X being this value. Default to `0` meaning it does not kill. `1` means it kills at then end of 1 turn (most common).
   * `canPlaceOnOpenTiles`: can place on open tiles. defaults to `true`
   * `canPlaceOnWalls`: can place on walls (blocked tiles). defaults to `false`
   * `activationsRemaining`: how many more times the trap can be activated before being permanently deactivated. defaults to infinite.
+  * `maxActivations`: Maximum number of times a trap type can activate
   * `cooldown`: how many turns remain before the turn can be re-activated. 0 means it is activated or can be activated
+  * `hasAction`: Whether or not this trap can call the act(x, y) function
   * `act(x, y)`: special function some traps can use to act in that direction
   * `deactivatable`: if the trap can be deactivated so it doesn't automatically kill on the enemy's turn. defaults to false.
-  * `turnsFrozenFor`: how many turns affected thieves are frozen (receive no moves) for. defaults to 0.
+  * `freezesForTurns`: how many turns affected thieves are frozen (receive no moves) for. defaults to 0.
   * `explosive`: when destroyed via dynamite kills adjacent thieves. defaults to `false`.
   * `unpassable`: can not be passed through, nullifying moves into this trap. defaults to false (so most traps can be passed through)
 * Types [(Discussion)](http://r99acm.device.mst.edu:8000/t/what-traps-should-we-use-decided/79/1)
