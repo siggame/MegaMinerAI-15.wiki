@@ -9,6 +9,9 @@
 - [Logos](http://r99acm.device.mst.edu:8000/c/marketing/logos)
 - [Slogans](http://r99acm.device.mst.edu:8000/c/marketing/slogans)
 
+## Tools
+- [PyVis (windows build)](https://drive.google.com/open?id=0B8siS5WcTrdqel9kQUtJVmFoc00&authuser=0)
+
 ## Developer Meetings
 - [[01-30-2015]]
 - [[2-2-2015]]
