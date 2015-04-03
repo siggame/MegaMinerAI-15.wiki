@@ -53,6 +53,7 @@ Adjacent tiles are those tiles immediately to the left, to the right, above and 
 ## Traps
 * Can only be placed on each player's first turn of each round.
 * Cannot stack
+* When revealed, remain revealed for the rest of the round.
 * Have a cost, and only 10 of each type can be purchased per round.
 * Are either lethal or not, there is no concept of damage.
 * Some traps activate automatically, others the trapper must activate on their turn.
