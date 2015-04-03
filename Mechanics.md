@@ -19,6 +19,8 @@ Tiles have types for determining whether they are walls, spawn points, or normal
 * 1 = spawn tile
 * 2 = wall tile
 
+Adjacent tiles are those tiles immediately to the left, to the right, above and below of the tile under consideration. Diagonal tiles **don't** count as adjacent. 
+
 ## Thieves
 * Any number of thieves of any type can stack on the same tile.
 * Thieves can move N number of times per turn (N being determined by their type) or do an action if their class has one, but not both. (This is accomplished by making actions require maxMovements movementsLeft)
@@ -42,7 +44,7 @@ Tiles have types for determining whether they are walls, spawn points, or normal
   * **Guide**: A bribed laborer from the other pharaoh. Comes with a torch that reveals traps
     * Cost: $100
     * 3 moves per turn
-    * At the beginning of the owner's turn any unrevealed traps adjacent to guides are revealed, even if not activated yet.
+    * At the beginning of the owner's turn any unrevealed traps adjacent to guides are automatically revealed, even if not activated yet. Note: This is a passive ability - traps will be _automatically_ revealed. AIs do not need to do anything. These revealed traps remain revealed for the rest of the round, just like any other revealed traps.
   * **Slave**: A forced slave that has no useful skills.
     * Cost: $25
     * 2 moves per turn
@@ -50,6 +52,7 @@ Tiles have types for determining whether they are walls, spawn points, or normal
 
 ## Traps
 * Can only be placed on each player's first turn of each round.
+* Cannot stack
 * Have a cost, and only 10 of each type can be purchased per round.
 * Are either lethal or not, there is no concept of damage.
 * Some traps activate automatically, others the trapper must activate on their turn.
