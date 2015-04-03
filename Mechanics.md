@@ -1,6 +1,10 @@
 # Mechanics
 ##Notes for as we're going(someone should set this up pretty just putting stuff while coding)
-Need to make clear that player 0 places traps on left side of map and thieves on right, vice versa for player 1. Also Note that roundTurnNumber includes both players turns, so Turn 0 is player 0 turn 1, Turn 1 is player 1 turn 1, Turn 2 is player 0 turn 2, etc.
+Need to make clear that player 0 places traps on left side of map and thieves on right, vice versa for player 1. 
+
+Also Note that roundTurnNumber includes both players turns, so Turn 0 is player 0 turn 1, Turn 1 is player 1 turn 1, Turn 2 is player 0 turn 2, etc.
+
+Might want to note that tiles are accessed in 1 dimensional array, most will expect a 2d array.
 ## Basics
 
 Round based dual AI game. Every game is first to win 3 rounds. On each player's first turn of each round each player is give 500 (in game money is called scarabs). With that 500 scarabs they can buy and place traps  and move their sarcophagus (for free) in their pyramid,. After their first turn their money is reset back to $500 and they can now buy only Thieves in the enemies pyramid with the goal of pathing to the enemy's sarcophagus. Traps placed by the enemy are not sent to the player until they are discovered. When a thief ends a turn on the enemy sarcophagus without dying that player wins that round. After 150 turns, or if all players' thieves are dead, the winner of the round will be the player who had a thief that got the closest.
