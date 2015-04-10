@@ -42,7 +42,7 @@ Adjacent tiles are those tiles immediately to the left, to the right, above and 
     * 3 moves per turn
     * 1 `specialsLeft`
     * Can pass through a wall tile once per life. If they end their turn in a wall they die.
-  * **Ninja**: Hot from Japan! Has ninja reflexes to survive attempts on it's life (includes bombs thrown by bombers)
+  * **Ninja**: Hot from Japan! Has ninja reflexes to survive attempts on it's life (includes bombs thrown by bombers, but does not include the mummy - see the Mummy section within the Traps section).
     * Cost: $150
     * 5 moves per turn
     * has 1 `specialsLeft` upon spawning. When it should die that is decremented and upon 0 it will die like normal.
