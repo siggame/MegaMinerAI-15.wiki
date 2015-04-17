@@ -12,9 +12,9 @@ Round based dual AI game. Every game is first to win 3 rounds. On each player's 
 ## Map
 50x25 tiles. The first player has the left half of the map (so a 25x25 square) as their "pyramid" and the second player has the right half.
 
-The view is top down, like most games. Every tile is either an open tile or, a Wall. Walls prevent [most] units from pathing through them.
+The view is top down, like most games. Every tile is either an open tile, spawn tile, or a wall. Walls prevent [most] units from pathing through them.
 
-Each round a 25x25 pyramid of Walls and open tiles is procedurally generated. There should be no obvious long hallways or "best" tile that is the hardest to get to. 4 spawn points will be on the perimeter of the map that are where new theives are spawned, and traps cannot be placed on that tile. This pyramid scheme is used for each player's layout, and each of their sarcophagus are placed on the same location.
+Each round a 25x25 pyramid of Walls and open tiles is procedurally generated. There should be no "best" tile that is the hardest to get to. 4 spawn points will be on the perimeter of the map that are where new thieves are spawned.  Traps cannot be placed on these spawns tiles. The same pyramid scheme is used for each player's layout, and each of their sarcophagi are initially placed at the same locations.
 
 Although we will display the two pyramids side by side, game objects can not cross from one pyramid to the other.
 
@@ -33,25 +33,25 @@ Adjacent tiles are those tiles immediately to the left, to the right, above and 
 * Every thief type can be purchased at most 10 times per round.
 * Types [(Discussion)](http://r99acm.device.mst.edu:8000/t/different-thief-types-decided/62/2)
   * **Bomber**: Crazed man, comes with a stick of dynamite.
-    * Cost: $250
-    * 4 moves per turn
+    * Cost: $175
+    * 3 moves per turn
     * 1 `specialsLeft`
     * Action: chooses an adjacent tile and destroys anything on that tile. Walls can be destroyed, traps can be destroyed, and allied thieves can be destroyed this way.
   * **Digger**: Dirty curmudgeon, comes with a shovel
-    * Cost: $200
-    * 3 moves per turn
+    * Cost: $130
+    * 4 moves per turn
     * 1 `specialsLeft`
-    * Can pass through a wall tile once per life. If they end their turn in a wall they die.
+    * Can pass through a single wall tile once per life.
   * **Ninja**: Hot from Japan! Has ninja reflexes to survive attempts on it's life (includes bombs thrown by bombers, but does not include the mummy - see the Mummy section within the Traps section).
-    * Cost: $150
+    * Cost: $130
     * 5 moves per turn
     * has 1 `specialsLeft` upon spawning. When it should die that is decremented and upon 0 it will die like normal.
   * **Guide**: A bribed laborer from the other pharaoh. Comes with a torch that reveals traps
-    * Cost: $100
+    * Cost: $75
     * 3 moves per turn
     * At the beginning of the owner's turn any unrevealed traps adjacent to guides are automatically revealed, even if not activated yet. Note: This is a passive ability - traps will be _automatically_ revealed. AIs do not need to do anything. These revealed traps remain revealed for the rest of the round, just like any other revealed traps.
   * **Slave**: A forced slave that has no useful skills.
-    * Cost: $25
+    * Cost: $20
     * 2 moves per turn
 
 
